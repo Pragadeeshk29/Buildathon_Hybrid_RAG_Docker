@@ -1,0 +1,11 @@
+hybrid-rag-docker/
+├── docker-compose.yml
+├── .env
+├── app/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── main.py
+└── ui/
+    ├── Dockerfile
+    ├── requirements.txt
+    └── app.py

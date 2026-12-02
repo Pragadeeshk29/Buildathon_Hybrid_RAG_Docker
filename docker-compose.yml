@@ -1,0 +1,26 @@
+﻿services:
+  app:
+    build:
+      context: ./app
+    container_name: hybrid_rag_app
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ./ui
+    container_name: hybrid_rag_ui
+    env_file:
+      - .env
+    environment:
+      - BACKEND_URL=http://app:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - app
+    restart: unless-stopped
